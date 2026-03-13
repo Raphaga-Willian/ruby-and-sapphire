@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Rubi & Safira</title>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyA_j9VHcq0_B1Sa73aFT6emqZ16wsdSJgA",
+        authDomain: "ruby-and-sapphire.firebaseapp.com",
+        databaseURL: "https://ruby-and-sapphire-default-rtdb.firebaseio.com",
+        projectId: "ruby-and-sapphire",
+        storageBucket: "ruby-and-sapphire.firebasestorage.app",
+        messagingSenderId: "714462362794",
+        appId: "1:714462362794:web:05471fcd1c74fe837d64d3",
+        measurementId: "G-BFM5Z2XRBH"
+      };
+      
+      // Inicializa o Firebase
+      firebase.initializeApp(firebaseConfig);
+      // Cria a variável db que seu script.js vai usar
+      const db = firebase.database();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="btn-toggle-dark" onclick="toggleDarkMode()" title="Alternar Modo Claro/Escuro">
+    🌓
+</button>
+
+    <header>
+        <h1>💎 Portal Rubi & Safira 💎</h1>
+        <p>Contra a mesmice, todo dia algo novo.</p>
+    </header>
+
+    <div id="tela-auth" class="auth-container">
+        <div id="box-login" class="auth-box">
+            <h2>💎 Login</h2>
+            <input type="email" id="user-login" placeholder="E-mail cadastrado">
+            <input type="password" id="pass-login" placeholder="Sua Senha">
+            <button onclick="fazerLogin()">Entrar no Portal</button>
+            <p style="margin-top:15px; font-size:0.8rem;">Ainda não tem conta? <a href="#" onclick="alternarTela('cadastro')">Cadastre-se aqui</a></p>
+        </div>
+
+        <div id="box-cadastro" class="auth-box" style="display: none;">
+            <h2>📝 Cadastro</h2>
+            <input type="text" id="cad-nome" placeholder="Seu Nome">
+            <input type="text" id="cad-cpf" placeholder="Seu CPF">
+            <input type="date" id="cad-nascimento">
+            <input type="email" id="cad-email" placeholder="E-mail">
+            <input type="password" id="cad-pass" placeholder="Crie uma Senha">
+            <label style="font-size: 0.8rem;"><input type="checkbox" id="cad-conjuge"> Vincular Cônjuge?</label>
+            <button onclick="validarERegistrar()">Finalizar Cadastro</button>
+            <p style="margin-top:10px;"><a href="#" onclick="alternarTela('login')">Voltar ao Login</a></p>
+        </div>
+    </div>
+
+    <div id="app-principal" style="display: none;">
+        <main>
+            <div id="conteudo">
+                <div class="resultado-card">
+                    <h2>Bem-vindo(a)!</h2>
+                    <h1>Escolha uma categoria abaixo para começar.</h1>
+                </div>
+            </div>
+
+            <div id="aba-desabafo" style="display: none;">
+                <h2>📝 Mural de Relatos</h2>
+                <textarea id="texto-relato" placeholder="Escreva seu momento Rubi & Safira..."></textarea>
+                <label><input type="checkbox" id="check-anonimo"> Postar como Anônimo</label>
+                <button class="btn-sortear" onclick="salvarRelato()">Publicar no Mural</button>
+                <div id="feed-relatos" style="margin-top: 30px;"></div>
+            </div>
+
+            <div id="aba-config" style="display: none;">
+                <div class="auth-box" style="max-width: 500px; margin: 0 auto;">
+                    <h2>⚙️ Atualizar Dados</h2>
+                    <input type="text" id="edit-nome" placeholder="Nome">
+                    <input type="email" id="edit-email" placeholder="E-mail" disabled style="opacity: 0.6; cursor: not-allowed;">
+                    <small>O e-mail não pode ser alterado por segurança.</small>
+                    
+                    <input type="password" id="edit-pass" placeholder="Nova Senha de Acesso">
+                    <hr style="margin: 20px 0; border: 0.5px solid #ddd;">
+                    
+                    <h3>🔞 Segurança Especial</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 10px;">Alterar senha do Modo +18</p>
+                    <input type="password" id="edit-pass-plus" placeholder="Nova Senha +18">
+                    
+                    <hr style="margin: 20px 0; border: 0.5px solid #4A148C; opacity: 0.3;">
+                    <h3>🔗 Sincronizar Casal</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 10px;">Compartilhe seu código ou cole o do seu par para unir os relatos e o Modo +18.</p>
+
+                    <div style="background: rgba(74, 20, 140, 0.1); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <small>Seu Código de Vinculação:</small>
+                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                            <input type="text" id="meu-codigo" readonly style="font-weight: bold; text-align: center; background: #eee; color: #333;">
+                            <button onclick="copiarCodigo()" style="width: auto; margin: 0; padding: 0 15px; background: #4A148C;">📋</button>
+                        </div>
+                    </div>
+
+                    <input type="text" id="codigo-parceiro" placeholder="Cole o código do seu par aqui">
+                    <button onclick="vincularContas()" style="background: #1A237E; margin-top: 5px;">Unir Destinos 💎</button>
+
+                    <button onclick="salvarAlteracoes()" style="background: green;">Salvar Alterações</button>
+                    <button onclick="fazerLogout()" style="background: #444; margin-top: 10px;">Sair da Conta</button>
+                </div>
+            </div>
+        </main>
+
+        <nav>
+            <button onclick="mostrar('principal')">
+                <span class="emoji">🍽️</span>
+                <span class="nome-aba">Principal</span>
+            </button>
+            <button onclick="mostrar('lanches')">
+                <span class="emoji">🍔</span>
+                <span class="nome-aba">Lanches</span>
+            </button>
+            <button onclick="mostrar('petiscos')">
+                <span class="emoji">🥗</span>
+                <span class="nome-aba">Petiscos</span>
+            </button>
+            <button onclick="mostrar('doces')">
+                <span class="emoji">🍦</span>
+                <span class="nome-aba">Doces</span>
+            </button>
+            <button onclick="mostrar('bebidas')">
+                <span class="emoji">🥤</span>
+                <span class="nome-aba">Bebidas</span>
+            </button>
+            <button onclick="mostrar('verdade')">
+                <span class="emoji">😇</span>
+                <span class="nome-aba">Verdade</span>
+            </button>
+            <button onclick="mostrar('desafio')">
+                <span class="emoji">🔥</span>
+                <span class="nome-aba">Desafio</span>
+            </button>
+            <button onclick="mostrar('plus')">
+                <span class="emoji">🔞</span>
+                <span class="nome-aba">+18</span>
+            </button>
+            <button onclick="mostrar('desabafo')">
+                <span class="emoji">📝</span>
+                <span class="nome-aba">Relatos</span>
+            </button>
+            <button onclick="mostrar('config')">
+                <span class="emoji">⚙️</span>
+                <span class="nome-aba">Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

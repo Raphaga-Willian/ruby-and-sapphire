@@ -1,0 +1,334 @@
+/* --- 1. CONFIGURAÇÕES GERAIS --- */
+:root {
+    --bg-cor: #ffffff;
+    --texto-cor: #333333;
+    --card-bg: #ffffff;
+}
+
+body.dark-mode {
+    --bg-cor: #121212;
+    --texto-cor: #eeeeee;
+    --card-bg: #1e1e1e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-cor);
+    color: var(--texto-cor);
+    transition: background-color 0.5s ease;
+    overflow-x: hidden;
+}
+
+/* --- 2. CABEÇALHO E CURVA MODERNA --- */
+header {
+    background: linear-gradient(135deg, #4A148C 0%, #E91E63 50%, #1A237E 100%);
+    color: white;
+    padding: 80px 20px 120px;
+    text-align: center;
+    position: relative;
+    transition: background 0.5s ease;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23FFFFFF" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,64,864,69.3C960,75,1056,117,1152,128C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Ajuste da curva no Dark Mode */
+body.dark-mode header::after {
+    filter: invert(1) brightness(0.1);
+}
+
+/* --- 3. LOGIN E CADASTRO (GLASSMORPHISM) --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40vh;
+    padding: 20px;
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+.auth-box {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background-color: var(--bg-cor);
+    color: var(--texto-cor);
+    outline: none;
+    transition: 0.3s;
+}
+
+.auth-box input:focus {
+    border-color: #E91E63;
+    box-shadow: 0 0 8px rgba(233, 30, 99, 0.2);
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4A148C, #E91E63);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+/* --- 4. NAV (MENU MODERNO) --- */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px 20px;
+    background-color: var(--bg-cor);
+}
+
+nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button .emoji { font-size: 2.5rem; margin-bottom: 5px; }
+nav button .nome-aba { font-size: 0.8rem; font-weight: bold; color: var(--texto-cor); text-transform: uppercase; }
+
+nav button:hover { transform: translateY(-5px); }
+nav button:hover .nome-aba { color: #E91E63; }
+
+/* --- 5. CARDS DE SORTEIO (AJUSTADO) --- */
+main { 
+    padding: 40px 20px; 
+    text-align: center; 
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.resultado-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+    border-top: 8px solid #E91E63;
+    width: 100%;
+    max-width: 500px;
+    animation: popup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: background 0.3s ease;
+}
+
+/* Título da Categoria */
+.resultado-card h2 {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* O Nome do Prato/Desafio Sorteado */
+.resultado-card h1 {
+    font-size: 2.2rem;
+    color: #E91E63; /* Rubi para destaque */
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+/* Estilo especial para o texto amarelo se você quiser manter o amarelo */
+body.dark-mode .resultado-card h1 {
+    color: #FFD700; /* Dourado no Dark Mode fica animal */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* BOTÃO SORTEAR (PROFISSIONAL) */
+.btn-sortear {
+    background: linear-gradient(to right, #4A148C, #E91E63);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+}
+
+.btn-sortear:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
+}
+
+/* Ajuste do Dark Mode para o Card */
+body.dark-mode .resultado-card {
+    box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+    border-top: 8px solid #E91E63;
+}
+
+body.dark-mode .resultado-card h2 {
+    color: #bbb;
+}
+
+/* --- 6. TEMA DARK SEXY (+18 ATIVO) --- */
+body.plus18-active { background-color: #0a0a0a !important; color: #eee !important; }
+body.plus18-active header { background: linear-gradient(135deg, #121212 0%, #B71C1C 100%); }
+body.plus18-active header::after { display: none; }
+body.plus18-active nav { background-color: #0a0a0a !important; }
+body.plus18-active .resultado-card { background: #1a1a1a; border-top: 8px solid #ff0033; box-shadow: 0 0 25px rgba(255, 0, 51, 0.4); }
+
+/* --- BOTÃO DARK MODE --- */
+.btn-toggle-dark {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    font-size: 1.2rem;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+/* --- ESTILIZAÇÃO DO MURAL DE RELATOS (PROFISSIONAL) --- */
+#aba-desabafo h2 {
+    margin-bottom: 20px;
+    color: var(--texto-cor);
+}
+
+#texto-relato {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid var(--input-border);
+    background: var(--card-bg);
+    color: var(--texto-cor);
+    font-size: 1rem;
+    resize: none;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* O Card de cada Relato no Feed */
+.relato-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 6px solid #E91E63; /* Detalhe Rubi */
+    animation: fadeIn 0.5s ease;
+    transition: transform 0.2s;
+}
+
+.relato-item:hover {
+    transform: scale(1.01);
+}
+
+.relato-item strong {
+    display: block;
+    color: #4A148C;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.relato-item p {
+    color: var(--texto-cor);
+    line-height: 1.5;
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+.relato-item .data-relato {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* Ajuste específico para os relatos no DARK MODE */
+body.dark-mode .relato-item {
+    background: #1e1e1e;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    border-left: 6px solid #ff0033; /* Rubi mais brilhante no dark */
+}
+
+body.dark-mode .relato-item strong {
+    color: #E91E63;
+}
+
+body.dark-mode .relato-item p {
+    color: #eee;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    border-radius: 50%;
+    transition: 0.3s;
+    opacity: 0.6;
+}
+
+.btn-delete:hover {
+    background: rgba(255, 0, 0, 0.1);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* No Dark Mode a lixeira pode ser um pouco mais clara */
+body.dark-mode .btn-delete {
+    filter: grayscale(1) brightness(1.5);
+}
